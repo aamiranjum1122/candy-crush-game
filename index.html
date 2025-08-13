@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Candy Crush - Match 3 Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div id="game-container">
+    <h1>Candy Crush</h1>
+
+    <!-- Game Start Overlay -->
+    <div id="start-overlay">
+      <div class="start-content">
+        <h2>Welcome to Candy Crush!</h2>
+        <p>Complete tasks to advance through 500 levels!</p>
+        <p>Match fruits, create bombs, and clear objectives!</p>
+        <button id="start-game-btn" class="primary-btn">Start Game</button>
+      </div>
+    </div>
+
+    <!-- Game Interface -->
+    <div id="game-interface" style="display: none;">
+      <!-- Top Controls Row -->
+      <div class="top-controls">
+        <button id="pause-game" class="control-btn">⏸️ Pause</button>
+        <button id="hint-btn" class="control-btn">💡 Hint</button>
+        <button id="shuffle-btn" class="control-btn">🔄 Shuffle</button>
+      </div>
+
+      <!-- Game Stats -->
+      <div class="game-stats">
+        <div class="stat-item">
+          <span class="stat-label">Level:</span>
+          <span id="level-number" class="stat-value">1</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Score:</span>
+          <span id="current-score" class="stat-value">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Moves:</span>
+          <span id="move-count" class="stat-value">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Task:</span>
+          <span id="target-score" class="stat-value">0/0</span>
+        </div>
+      </div>
+
+      <!-- NEW: Combo and Power-ups Display -->
+      <div class="game-info">
+        <div class="combo-display" id="combo-display">
+          <span class="combo-label">Combo:</span>
+          <span class="combo-value">x1</span>
+        </div>
+        <div class="power-ups-display">
+          <div class="power-up-item" id="rocket-count">
+            <span class="power-up-emoji">🚀</span>
+            <span class="power-up-count">0</span>
+          </div>
+          <div class="power-up-item" id="lightning-count">
+            <span class="power-up-emoji">⚡</span>
+            <span class="power-up-count">0</span>
+          </div>
+          <div class="power-up-item" id="rainbow-count">
+            <span class="power-up-emoji">🌈</span>
+            <span class="power-up-count">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game Board -->
+      <div id="game-board"></div>
+
+      <!-- Bottom Controls -->
+      <div class="bottom-controls">
+        <button id="mute-btn" class="control-btn">🔊 Sound</button>
+        <button id="reset-game" class="control-btn">🔄 Reset</button>
+        <button id="save-game" class="control-btn">💾 Save</button>
+      </div>
+
+      <!-- Game Messages -->
+      <div id="game-message"></div>
+    </div>
+
+    <!-- Game Over/Win Screens -->
+    <div id="game-over" class="game-end-screen" style="display: none;">
+      <h2>Game Over!</h2>
+      <p id="game-over-message"></p>
+      <button id="try-again-btn" class="primary-btn">Try Again</button>
+    </div>
+
+    <div id="level-complete" class="game-end-screen" style="display: none;">
+      <h2>Level Complete! 🎉</h2>
+      <p id="level-complete-message"></p>
+      <button id="next-level-btn" class="primary-btn">Next Level</button>
+    </div>
+
+    <!-- NEW: Achievement Modal -->
+    <div id="achievement-modal" class="achievement-modal" style="display: none;">
+      <div class="achievement-content">
+        <h3 id="achievement-title">Achievement Unlocked!</h3>
+        <p id="achievement-description">Great job!</p>
+        <div class="achievement-icon">🏆</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
